@@ -226,7 +226,8 @@ function renderRecipe(id) {
         <button class="heartbtn" id="voteBtn">♡ vote for this dish</button>
         <span class="votecount" id="voteCount">${votes} vote${votes === 1 ? "" : "s"}</span>
       </div>
-    </article>`;
+    </article>
+    <p class="backrow bottom"><a class="back" href="#/">← back to the table of contents</a></p>`;
 
   document.querySelectorAll("#ingList li").forEach((li) =>
     li.addEventListener("click", () => li.classList.toggle("done"))
@@ -283,7 +284,8 @@ function renderVote() {
         <button class="heartbtn subtle" id="resetBtn">reset votes</button>
         <span class="hint">votes are kept on this device</span>
       </div>
-    </article>`;
+    </article>
+    <p class="backrow bottom"><a class="back" href="#/">← back to the table of contents</a></p>`;
 
   document.querySelectorAll("[data-vote]").forEach((btn) =>
     btn.addEventListener("click", () => {
@@ -380,7 +382,8 @@ function renderPlan() {
       <div class="cal-grid">${cells}</div>
 
       ${picker}
-    </article>`;
+    </article>
+    <p class="backrow bottom"><a class="back" href="#/">← back to the table of contents</a></p>`;
 
   document.getElementById("prevM").addEventListener("click", () => {
     planView = new Date(y, m - 1, 1); selectedDay = null; renderPlan();
@@ -496,7 +499,8 @@ function renderShop() {
         <button class="heartbtn subtle" id="printBtn">print</button>
         <button class="heartbtn subtle" id="clearChk">clear checks</button>
       </div>
-    </article>`;
+    </article>
+    <p class="backrow bottom"><a class="back" href="#/">← back to the table of contents</a></p>`;
 
   document.getElementById("prevW").addEventListener("click", () => {
     shopWeek.setDate(shopWeek.getDate() - 7); renderShop();

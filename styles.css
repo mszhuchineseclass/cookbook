@@ -444,6 +444,11 @@ main {
   margin: 2.2rem auto 0.4rem;
 }
 
+.backrow.bottom {
+  justify-content: center;
+  margin: 1.6rem auto 0;
+}
+
 /* ---------- voting ---------- */
 
 .voteline {
