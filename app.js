@@ -579,6 +579,24 @@ function router() {
   }
 }
 
+function wireCoverNav() {
+  // take over navigation: same-hash clicks don't fire hashchange,
+  // and browser fragment scrolling has no matching id — drive it ourselves
+  document.querySelectorAll(".cover-hot, .cover-tag").forEach((a) => {
+    a.addEventListener("click", (e) => {
+      e.preventDefault();
+      const id = a.getAttribute("href").slice(1);
+      if (location.hash !== "#" + id) {
+        location.hash = "#" + id; // router will render TOC + scroll
+      } else {
+        const el = document.getElementById("sec-" + id);
+        if (el) el.scrollIntoView();
+      }
+    });
+  });
+}
+
 renderHero();
 window.addEventListener("hashchange", router);
 router();
+wireCoverNav();
