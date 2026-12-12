@@ -156,7 +156,7 @@ function renderTOC() {
   for (const sec of SECTIONS) {
     const items = RECIPES.filter((r) => r.author === sec.id);
     html += `
-      <div class="section-head">
+      <div class="section-head" id="sec-${sec.id}">
         <span class="leaf">❧</span><h2>${esc(sec.label)}</h2>
         ${sec.note ? `<span class="note">— ${esc(sec.note)}</span>` : ""}
       </div>`;
@@ -173,8 +173,6 @@ function renderTOC() {
           </div>
           <img class="dish-sketch" src="images/sketches/${esc(r.id)}.svg" alt="">
         </div>
-        <p class="blurb">${esc(r.story)}</p>
-        <p class="meta">${metaLine(r)}</p>
       </a>`).join("")}</div>`;
   }
   app.innerHTML = html;
@@ -205,7 +203,7 @@ function renderRecipe(id) {
         ${r.story ? `<p class="story">${esc(r.story)}</p>` : ""}
       </header>
 
-      <div class="divider">❧ ❧ </div>
+
 
       <div class="columns">
         <section>
@@ -262,7 +260,7 @@ function renderVote() {
         <p class="story">every heart counts — the table votes on its favorite dishes</p>
       </header>
 
-      <div class="divider">❧ ❧ </div>
+
 
       <ol class="vote-list">
         ${ranked.map(({ r, n }, i) => {
@@ -367,7 +365,7 @@ function renderPlan() {
         <p class="story">tap any day of the month and choose what the family will cook</p>
       </header>
 
-      <div class="divider">❧ ❧ </div>
+
 
       <div class="cal-head">
         <button class="heartbtn" id="prevM">←</button>
@@ -477,7 +475,7 @@ function renderShop() {
         <p class="story">built from the meals planned for this week</p>
       </header>
 
-      <div class="divider">❧ ❧ </div>
+
 
       <div class="cal-head">
         <button class="heartbtn" id="prevW">←</button>
@@ -565,7 +563,16 @@ function router() {
   else if (h === "#/vote") { renderVote(); scrollToContent(); }
   else if (h === "#/plan") { renderPlan(); scrollToContent(); }
   else if (h === "#/shop") { renderShop(); scrollToContent(); }
-  else { renderTOC(); window.scrollTo({ top: 0 }); }
+  else {
+    renderTOC();
+    const m = h.match(/^#(mom|ethan|dad)$/);
+    if (m) {
+      const el = document.getElementById("sec-" + m[1]);
+      if (el) el.scrollIntoView();
+    } else {
+      window.scrollTo({ top: 0 });
+    }
+  }
 }
 
 renderHero();
