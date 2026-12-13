@@ -135,7 +135,6 @@ function shopLine(e) {
 function renderHero() {
   document.getElementById("bookTitle").textContent = BOOK.title;
   document.getElementById("bookTagline").textContent = BOOK.tagline;
-  document.getElementById("familyLine").textContent = BOOK.family || "";
   document.title = BOOK.title;
   document.getElementById("footNote").textContent =
     `${RECIPES.length} recipe${RECIPES.length === 1 ? "" : "s"} and counting`;
@@ -162,6 +161,7 @@ function renderTOC() {
       </div>`;
     if (!items.length) {
       html += `<p class="empty">No recipes here yet — this kitchen is waiting for its first dish.</p>`;
+      html += `<p class="backcover"><a class="back" href="#/">↑ back to the cover</a></p>`;
       continue;
     }
     html += `<div class="grid">${items.map((r) => `
@@ -174,6 +174,7 @@ function renderTOC() {
           <img class="dish-sketch" src="images/sketches/${esc(r.id)}.svg" alt="">
         </div>
       </a>`).join("")}</div>`;
+    html += `<p class="backcover"><a class="back" href="#/">↑ back to the cover</a></p>`;
   }
   app.innerHTML = html;
 }
@@ -596,7 +597,17 @@ function wireCoverNav() {
   });
 }
 
+function wireToTop() {
+  const btn = document.getElementById("toTop");
+  if (!btn) return;
+  window.addEventListener("scroll", () => {
+    btn.classList.toggle("show", window.scrollY > 500);
+  });
+  btn.addEventListener("click", () => window.scrollTo({ top: 0, behavior: "smooth" }));
+}
+
 renderHero();
 window.addEventListener("hashchange", router);
 router();
 wireCoverNav();
+wireToTop();

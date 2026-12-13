@@ -708,6 +708,36 @@ main {
   font-style: italic;
 }
 
+/* ---------- back to cover ---------- */
+
+.backcover {
+  text-align: center;
+  margin: 1.1rem 0 0;
+}
+
+.backcover .back { font-size: 0.9rem; }
+
+.totop {
+  position: fixed;
+  right: 1.2rem;
+  bottom: 1.2rem;
+  z-index: 50;
+  width: 3rem;
+  height: 3rem;
+  border-radius: 50%;
+  background: var(--terra);
+  color: var(--card);
+  border: none;
+  font-size: 1.2rem;
+  cursor: pointer;
+  box-shadow: 0 6px 18px rgba(90, 62, 40, 0.25);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.25s ease;
+}
+
+.totop.show { opacity: 1; pointer-events: auto; }
+
 /* ---------- print ---------- */
 
 @media print {

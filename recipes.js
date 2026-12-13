@@ -11,7 +11,6 @@
 
 const BOOK = {
   title: "Our Family Cookbook",
-  family: "the Ethan Peng family",
   tagline: "recipes collected with love, one kitchen at a time",
 };
 
