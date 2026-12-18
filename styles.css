@@ -503,10 +503,28 @@ main {
 
 .vote-mid { flex: 1; }
 
+.vote-name-line {
+  display: flex;
+  align-items: baseline;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+}
+
+.vote-zh {
+  color: var(--sage);
+  font-size: 0.95rem;
+}
+
 .vote-name {
   color: var(--ink);
   text-decoration: none;
   font-size: 1.05rem;
+}
+
+.vote-btns {
+  display: flex;
+  gap: 0.4rem;
+  align-items: center;
 }
 
 .vote-name:hover { color: var(--terra); }

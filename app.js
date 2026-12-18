@@ -41,6 +41,14 @@ function addVote(id) {
   localStorage.setItem(VOTES_KEY, JSON.stringify(v));
 }
 
+function removeVote(id) {
+  const v = getVotes();
+  if (v[id]) {
+    if (v[id] > 1) v[id] -= 1; else delete v[id];
+    localStorage.setItem(VOTES_KEY, JSON.stringify(v));
+  }
+}
+
 function resetVotes() {
   localStorage.removeItem(VOTES_KEY);
 }
@@ -225,6 +233,7 @@ function renderRecipe(id) {
 
       <div class="voteline">
         <button class="heartbtn" id="voteBtn">♡ vote for this dish</button>
+        <button class="heartbtn subtle" id="unvoteBtn">− undo</button>
         <span class="votecount" id="voteCount">${votes} vote${votes === 1 ? "" : "s"}</span>
       </div>
     </article>
@@ -237,6 +246,13 @@ function renderRecipe(id) {
   document.getElementById("voteBtn").addEventListener("click", () => {
     addVote(id);
     const n = getVotes()[id];
+    document.getElementById("voteCount").textContent =
+      `${n} vote${n === 1 ? "" : "s"}`;
+  });
+
+  document.getElementById("unvoteBtn").addEventListener("click", () => {
+    removeVote(id);
+    const n = getVotes()[id] || 0;
     document.getElementById("voteCount").textContent =
       `${n} vote${n === 1 ? "" : "s"}`;
   });
@@ -271,12 +287,15 @@ function renderVote() {
           <li class="vote-row">
             <span class="rank">${i + 1}</span>
             <div class="vote-mid">
-              <a class="vote-name" href="#/r/${esc(r.id)}">${esc(r.title)}</a>
+              <span class="vote-name-line">${r.chinese ? `<span class="vote-zh">${esc(r.chinese)}</span>` : ""}<a class="vote-name" href="#/r/${esc(r.id)}">${esc(r.title)}</a></span>
               <span class="vote-sec">${sec ? esc(sec.label) : ""}</span>
               <div class="bar"><span style="width:${Math.round((n / max) * 100)}%"></span></div>
             </div>
             <span class="vote-n">${n}</span>
-            <button class="heartbtn" data-vote="${esc(r.id)}">♡</button>
+            <span class="vote-btns">
+              <button class="heartbtn" data-vote="${esc(r.id)}" title="vote">♡</button>
+              <button class="heartbtn subtle" data-unvote="${esc(r.id)}" title="undo my vote">−</button>
+            </span>
           </li>`;
         }).join("")}
       </ol>
@@ -291,6 +310,12 @@ function renderVote() {
   document.querySelectorAll("[data-vote]").forEach((btn) =>
     btn.addEventListener("click", () => {
       addVote(btn.dataset.vote);
+      renderVote();
+    })
+  );
+  document.querySelectorAll("[data-unvote]").forEach((btn) =>
+    btn.addEventListener("click", () => {
+      removeVote(btn.dataset.unvote);
       renderVote();
     })
   );
